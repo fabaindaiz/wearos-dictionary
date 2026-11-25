@@ -16,6 +16,21 @@ siguiente por ese desvío.
 
 ---
 
+## 2026-11-25 · s-a2f271-b992a2 — Update agent-guides from 0.0.34 to 0.0.35
+**What.** The bundle in `.agents/` moves from 0.0.34 to **0.0.35** (`release.py splice`); `install-skills` refreshed `close`. What the release changes: the close pushes in a command of its own; a harvest's notes have fixed sections and list frontiers first; privacy no longer fails on characters after a number, technical debt, a working-copy checkout, a release number after release/requires/cuts with no package name before it, a digits-only hash in a code span, a repeat count in braces, or an allowance inside a table cell.
+
+**Areas.** `.agents/`, `.claude/skills/close/`, this log.
+
+**Why.** The owner asked for the update in the meta-session; worked on branch `chore/agent-guides-0.0.35`, merged by the owner.
+
+**Architecture.** ✅ Complies.
+
+**Measured.** `bundle.py verify` (0.0.35 verified) and the whole gate, `./gradlew check`, in the worktree: BUILD SUCCESSFUL in 4m 50s. The worktree has no `local.properties`; the SDK was named by `ANDROID_HOME` for the run, so nothing ignored was copied in.
+
+**What went wrong.** Nothing.
+
+**What was left undone.** Nothing.
+
 ## 2026-11-25 · s-a2f271-9278a7 — Update agent-guides from 0.0.32 to 0.0.34
 **What.** The bundle moves from **0.0.32 to 0.0.34** (0.0.33 and 0.0.34 at once) with the home's
 `release.py splice`, 130 files, nothing removed. `install-skills` reinstalled `close` and
