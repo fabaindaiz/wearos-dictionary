@@ -1,7 +1,7 @@
 ---
-# Installed by bundle.py install-skills from the bundle's base and the LOCAL.md beside it; edit LOCAL.md, never this file
+# Installed by bundle.py install-skills from the bundle's base and the LOCAL.md beside it; edit LOCAL.md, never this file; sha256 f0763a301ca2acd6
 name: next
-description: Use when the user asks what to do now or next, where the session stands, or which of the method's processes fits, in any language, or types /next. Not when the user has already named the task.
+description: Use when the user asks what to do now or next, where the session stands, or which of the method's processes fits, in any language, or types /next. Not when the task is already named.
 allowed-tools: Bash, Read, Grep, Glob
 ---
 

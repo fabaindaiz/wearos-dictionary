@@ -16,6 +16,23 @@ siguiente por ese desvío.
 
 ---
 
+## 2026-12-01 · s-a2f271-3f0e79 — Update agent-guides from 0.0.35 to 0.0.40
+**What.** The bundle in `.agents/` moves from 0.0.35 to **0.0.40** (`release.py splice`, 140 files, nothing removed); `install-skills` refreshed `close`, `decision-review`, `next` and `user-walk` (their `LOCAL.md` and Spanish `when_to_use` kept) and installed four new skills: `plan`, `lanes`, `brief` and `edit-docs`; the `knowledge-reviewer` copy in `.claude/agents/` was refreshed (it reaches its cards with `bundle.py lookup` and reads the index only where the router declines). `proposals --prune` removed 0. `plan` takes a turn that asks for a plan and runs the `decision-review` round as its step 0; `decision-review` writes each answer as it arrives; the close also covers worktrees and the plan page. The root file's *which document* row now names the four new skills, because the audit fails a skill no document names (`brief` and `edit-docs` first failed it).
+
+**Areas.** `.agents/`, `.claude/skills/`, `.claude/agents/knowledge-reviewer.md`, `AGENTS.md` (one table row, no new line), this log.
+
+**Why.** The owner asked for the update in the meta-session; worked on branch `chore/agent-guides-0.0.40`, based on the unmerged `chore/agent-guides-0.0.35`, pushed, not merged.
+
+**Architecture.** ✅ Complies.
+
+**Measured.** `bundle.py verify` (0.0.40 verified) and the whole gate, `./gradlew check`, in the worktree: BUILD SUCCESSFUL in 2m 11s, with the SDK named by `ANDROID_HOME` (the worktree has no `local.properties`); the audit reports 45 checks, 0 failures, 5 warnings that were there before. 2026-12-01, Darwin-arm64.
+
+**Not verified.** Two names meet and nothing decides them: this file's session *brief* (the opening table, spoken in Spanish) and the new `brief` skill (the gate where work leaves the session); and the `planning` row of `carrier.toml` `[skills]` still maps to `superpowers:writing-plans` while a `plan` skill now exists. Neither stopped a gate; which one wins when both fire is for the owner to say.
+
+**What went wrong.** The first audit run failed: `brief` and `edit-docs` were named nowhere (D-222). The fix was the row above, found by running the audit before the gate.
+
+**What was left undone.** The `[skills]` map and the two names above; the new skills carry no Spanish `when_to_use`, so they fire on their English description only.
+
 ## 2026-11-25 · s-a2f271-b992a2 — Update agent-guides from 0.0.34 to 0.0.35
 **What.** The bundle in `.agents/` moves from 0.0.34 to **0.0.35** (`release.py splice`); `install-skills` refreshed `close`. What the release changes: the close pushes in a command of its own; a harvest's notes have fixed sections and list frontiers first; privacy no longer fails on characters after a number, technical debt, a working-copy checkout, a release number after release/requires/cuts with no package name before it, a digits-only hash in a code span, a repeat count in braces, or an allowance inside a table cell.
 

@@ -214,6 +214,6 @@ its own format, and why, at its end.
 | What changed and why, in the last few sessions? | `.claude/logs/agent-changelog.md` |
 | What is this project? (for an outsider) | `README.md` |
 | How is this repo worked with an agent? Where do these rules come from? | `.agents/method/prompt-context.md` |
-| Which prompt do I run —evaluate, update, harvest? What next? How are decisions reviewed, a flow walked, a session closed? | `.agents/method/prompt-context.md` §*Which document to run*; the `next`, `decision-review`, `user-walk` and `close` skills |
+| Which prompt do I run —evaluate, update, harvest? What next? How are decisions reviewed, a flow walked, a session closed? A plan priced and split, work handed over, documentation written or refreshed? | `.agents/method/prompt-context.md` §*Which document to run*; the `next`, `decision-review`, `user-walk`, `close`, `plan`, `lanes`, `brief` and `edit-docs` skills |
 | Is there a written heuristic for this? What do I check before saying it is done? | `.agents/knowledge/INDEX.md` |
 | Is the instruction system healthy? Is the bundle stale? | `.agents/method/prompt-evaluate.md`, the `state-review` skill |
