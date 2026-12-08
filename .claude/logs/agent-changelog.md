@@ -16,6 +16,20 @@ siguiente por ese desvío.
 
 ---
 
+## 2026-12-07 · s-a2f271-e0e14a — agent-guides 0.0.40 to 0.0.42
+
+**What.** The bundle in `.agents/` moved from 0.0.40 to 0.0.42 (0.0.41 included), spliced from the home with `release.py splice`; `install-skills` copied the bundle's skills, the new `prefs` among them. What a session here does differently: the guard (`bundle.py hook guard`, active only where the `ag-core` plugin is installed or the settings wire it) refuses a push to `main`, the flags that skip git hooks, discarding uncommitted work, a recursive removal outside the repository and reading or uploading secrets, and asks before a Bash write to a guard or to the settings; the owner's languages are stored with `bundle.py prefs` and stated at the session start, and this repository's documentation language is now `[language] documentation = "en"` in `carrier.toml`, as its instructions already said; the `close` skill lets the agent merge into `main` after the gate and a review unless the repository's own rule keeps merging for the owner (the repository's own rule wins here); the push of `main` stays the owner's. `proposals --prune` removed 0 proposals the home had received.
+
+**Areas.** `.agents/`, `.claude/skills/`, `.agents/carrier.toml` (`[language]`), `AGENTS.md`.
+
+**Why.** The owner asked for the release to be carried to this machine's repositories in a meta-session; branch `chore/agent-guides-0.0.42` from `origin/main`, pushed, not merged.
+
+**Review.** A read-only review of this repository's own rules against the release, before the splice. The structural audit failed on the new `prefs` skill, named nowhere; `AGENTS.md`'s *which document* row now names it, beside the languages question it answers.
+
+**What was left undone.** Installing the `ag-core` plugin here, which is what turns on the guard and the automatic hooks, is the owner's choice.
+
+**Measured.** `bundle.py verify`: 0.0.42 verified; `install-skills --check`: current; the gate, `./gradlew check`: exit 0 (Configuration cache entry stored.).
+
 ## 2026-12-01 · s-a2f271-3f0e79 — Update agent-guides from 0.0.35 to 0.0.40
 **What.** The bundle in `.agents/` moves from 0.0.35 to **0.0.40** (`release.py splice`, 140 files, nothing removed); `install-skills` refreshed `close`, `decision-review`, `next` and `user-walk` (their `LOCAL.md` and Spanish `when_to_use` kept) and installed four new skills: `plan`, `lanes`, `brief` and `edit-docs`; the `knowledge-reviewer` copy in `.claude/agents/` was refreshed (it reaches its cards with `bundle.py lookup` and reads the index only where the router declines). `proposals --prune` removed 0. `plan` takes a turn that asks for a plan and runs the `decision-review` round as its step 0; `decision-review` writes each answer as it arrives; the close also covers worktrees and the plan page. The root file's *which document* row now names the four new skills, because the audit fails a skill no document names (`brief` and `edit-docs` first failed it).
 
