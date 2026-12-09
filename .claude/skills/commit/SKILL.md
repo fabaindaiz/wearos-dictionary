@@ -17,9 +17,9 @@ finding when something broke.
 In this repo that imposes a concrete order: `tools/` before `dict-core/`, because the Kotlin tests
 consume the shared vectors that live there. The other way round, the intermediate commit is red.
 
-## When one is offered: as soon as ITS piece passes
+## When one is made: as soon as ITS piece passes
 
-**Not when the whole task ends.** A commit is offered the moment its own piece is green, and the
+**Not when the whole task ends.** A commit is made the moment its own piece is green, and the
 rest of the work continues on top. Waiting until the end produces one pile that has to be taken
 apart afterwards, and taking it apart is strictly harder than never piling it: the files are
 already entangled, so splitting needs an intermediate version of each shared file built by hand.
@@ -28,8 +28,9 @@ already entangled, so splitting needs an intermediate version of each shared fil
 three of them shared `app/build.gradle.kts`, `SearchViewModel.kt` or `MainActivity.kt` with a
 later one. Three intermediate files had to be constructed to keep each commit coherent.
 
-⚠️ **This does not license committing mid-task on your own initiative.** Offering is not doing:
-the user decides. What changes is *when the offer is made*, not who decides.
+**The agent commits on a branch without asking** (d-a2f271-359b9c), merges into `main` after the
+gate and a review (a fast-forward, never forced) and pushes after the gate, the trailers and the
+privacy check print. A forced push, a release and anything on the watch stay the user's.
 
 ## Splitting a series after the fact
 
@@ -79,7 +80,7 @@ repo could not be built from scratch (D-021).
 Which files changed is already in the diff. The body explains the decision, and if a measurement
 killed a belief, that is the most valuable content in the commit.
 
-## Before offering to commit
+## Before committing
 
 - The gate passes (the `verify` skill).
 - The changelog entry is written: `.claude/logs/agent-changelog.md`.
@@ -87,4 +88,4 @@ killed a belief, that is the most valuable content in the commit.
   filled — even if it says `—`.
 - Nothing generated enters the repo: see the list in `AGENTS.md`.
 
-**Never commit on your own initiative mid-task.** It is offered when the work is finished.
+**Each commit holds a finished piece**, green on its own; unfinished work stays out of it.

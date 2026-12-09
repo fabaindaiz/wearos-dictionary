@@ -4,6 +4,6 @@ when_to_use: Usar cuando se pida "cierra la sesión", "cierra la sesión de cód
 
 In this repository the session log is `.claude/logs/agent-changelog.md` (its format is at its end),
 the roadmap's process section is §*Proceso y herramientas*, the gate is `./gradlew check` read by its
-exit code (the `verify` skill), and commits follow the `commit` skill: offered when their piece passes,
+exit code (the `verify` skill), and commits follow the `commit` skill: made on a branch when their piece passes,
 grouped by context, each green in a `git worktree`. Where a step below names something this repository
 defines differently, this repository's wins.

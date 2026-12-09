@@ -161,10 +161,10 @@ what would it have to re-derive?*
 
 ## Commits
 
-**Each commit is offered when ITS piece passes**, not when the whole task ends — the `commit`
-skill, which also owns how a series is split after the fact. Split **by dependency, not by size**:
-every commit green on its own, so the history is bisectable, and **proved in a `git worktree`**
-before that is claimed.
+**Each commit is made on a branch, unasked, when ITS piece passes**; `main` is fast-forwarded after
+gate and review, pushed after gate, trailers and privacy (d-a2f271-359b9c); the `commit` skill owns
+the split. Split **by dependency, not by size**: every commit green on its own, so the history is
+bisectable, and **proved in a `git worktree`** before that is claimed.
 
 The message says **why**, not which files changed — the diff already says that.
 

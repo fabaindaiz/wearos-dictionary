@@ -1,7 +1,7 @@
 # Changelog de sesiones
 
 **Cada sesión escribe su entrada inmediatamente debajo de la línea `---` de abajo, encima de
-la entrada más reciente, antes de ofrecer commits.** La referencia de formato está **al final
+la entrada más reciente, antes de commitear.** La referencia de formato está **al final
 del archivo**, y eso es estructural, no estético: ver *Por qué el formato vive al final*.
 
 Existe porque **dos sesiones en paralelo no se ven entre sí**. Son baratas de correr al mismo
@@ -15,6 +15,20 @@ escriben con la misma voz que los aciertos: una entrada que esconde un desvío m
 siguiente por ese desvío.
 
 ---
+
+## 2026-12-08 · s-a2f271-5cef9c — agent-guides 0.0.43 to 0.0.44
+
+**What.** The bundle in `.agents/` moved from 0.0.43 to 0.0.44, spliced from the home onto the 0.0.43 branch, which is stacked on 0.0.42; this branch carries both into `main` (the owner's decision, d-5ed7e8-5c15bc). `install-skills` refreshed the eight installed bundle skills; the new `activate` and `design` skills and the hooks are left to the activation the next session offers. What a session here does differently: the agent commits on a branch without asking when a piece passes, merges into `main` after the gate and a review, and pushes (d-a2f271-359b9c, rewriting `AGENTS.md` §Commits, the `commit` skill and the close's `LOCAL.md`, which kept every commit for the owner's word). The release itself adds the activation on offer, `bundle.py secret`, the delegate ceiling checked at launch, the question hook and the older-rule warning.
+
+**Areas.** `.agents/`, `.claude/skills/`, `AGENTS.md`, `docs/decisions.md`, this log.
+
+**Architecture.** ✅ Complies: no code changed; `AGENTS.md` stays at its 220-line budget.
+
+**Why.** The owner decided that every older rule narrowing the release's boundary is rewritten, the deliberate ones included (the home's d-5ed7e8-d0c281); `verify` flagged none here, the commit rule was found by reading.
+
+**Measured.** `bundle.py verify`: 0.0.44 verified; `proposals --prune`: 0 pruned; `bundle.py decisions`: 0 errors, 2 warnings, both older than this change (D-122's enforcer path, d-a2f271-6c19e4 without its supersession mark); the gate, `./gradlew check`: exit 0.
+
+**What was left undone.** The two `decisions` warnings above; `check-local` still warns that no `[red_check]` is declared.
 
 ## 2026-12-07 · s-a2f271-a4f185 — agent-guides 0.0.42 to 0.0.43
 

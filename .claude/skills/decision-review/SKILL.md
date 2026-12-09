@@ -1,7 +1,7 @@
 ---
-# Installed by bundle.py install-skills from the bundle's base and the LOCAL.md beside it; edit LOCAL.md, never this file; sha256 000ea0f039ba9d9d
+# Installed by bundle.py install-skills from the bundle's base and the LOCAL.md beside it; edit LOCAL.md, never this file; sha256 97260d0ea1edc096
 name: decision-review
-description: "Walks the human through the decisions of an existing spec, design or plan before anything is built: lists every decision, decides the minor ones, asks the human's one per turn with a recommendation and a price, and records the answers. Use it first, before reading the material; where the turn asks for a plan outright, `plan` takes it. Not for a new idea with nothing written, for executing a plan, or for the questions a run asks once before it starts."
+description: "Walks the human through the decisions of an existing spec, design or plan before anything is built: lists every decision, decides the minor ones, asks the human's one per turn with a recommendation and a price, and records the answers. Use it first, before reading the material; where the turn asks for a plan outright, `plan` takes it. Not for a new idea with nothing written, executing a plan, or a run's opening questions."
 allowed-tools: Read, Grep, Glob, Bash, Edit, Write
 when_to_use: Usar cuando se pida "revisemos las decisiones", "hazme todas las preguntas", "explícame las cosas sin decidir y ayúdame a decidirlas", "¿qué falta por decidir?", "consúltamelo antes de tomarlo", "define bien las tareas y sus consecuencias", o antes de planear algo cuyas decisiones no están cerradas. No para las preguntas de arranque de una tarea, y no mientras se ejecuta un plan.
 ---
@@ -30,7 +30,7 @@ each with a recommendation, found by cheap reads only (`git status`, the hand-of
 decision rows), such as which material is reviewed, which decisions are minor enough to decide alone, whether to
 stop early; and, unless the human asked for this process by name or command, whether to run it in full. Asked for by
 name and nothing open: start. Each answer is written where it belongs (a decision row, the roadmap, the plan) even
-when the human declines the process, and goes in with the session's next commit (`d-5ed7e8-d7c0b7`).
+when the human declines the process, and goes in with the session's next commit (`d-5ed7e8-c1cf80`).
 
 ## 1. Read first
 
