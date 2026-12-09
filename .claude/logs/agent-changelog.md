@@ -16,6 +16,16 @@ siguiente por ese desvío.
 
 ---
 
+## 2026-12-09 · s-a2f271-ac52cb — agent-guides 0.0.44 to 0.0.45
+
+**What.** The bundle in `.agents/` moved from 0.0.44 to 0.0.45, spliced from the home on a branch. It brings: hooks never stop a session, the guard explains its asks in the owner's language, activation attempts every change (this repository may refuse any), an optional `log_store`, and the gate in two tiers. `install-skills` refreshed the installed bundle skills and added `activate` and `design`. The activation (the triage of these changes against this repository) is offered at the next session.
+
+**Areas.** `.agents/`, `.claude/skills/`, this log.
+
+**Architecture.** No code changed.
+
+**Measured.** `bundle.py verify`: 0.0.45 verified, one warning (`.claude/settings.json` repeats the user-level `attribution`, not touched here); `proposals --prune`: 0 pruned. The gate was not run: the owner's next session runs it.
+
 ## 2026-12-08 · s-a2f271-5cef9c — agent-guides 0.0.43 to 0.0.44
 
 **What.** The bundle in `.agents/` moved from 0.0.43 to 0.0.44, spliced from the home onto the 0.0.43 branch, which is stacked on 0.0.42; this branch carries both into `main` (the owner's decision, d-5ed7e8-5c15bc). `install-skills` refreshed the eight installed bundle skills; the new `activate` and `design` skills and the hooks are left to the activation the next session offers. What a session here does differently: the agent commits on a branch without asking when a piece passes, merges into `main` after the gate and a review, and pushes (d-a2f271-359b9c, rewriting `AGENTS.md` §Commits, the `commit` skill and the close's `LOCAL.md`, which kept every commit for the owner's word). The release itself adds the activation on offer, `bundle.py secret`, the delegate ceiling checked at launch, the question hook and the older-rule warning.
